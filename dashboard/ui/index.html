@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills Demand Forecasting</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    :root {
+      --bg: #0c1021;
+      --card: #141832;
+      --muted: #9aa0c2;
+      --accent: #5cf1c1;
+      --accent-2: #7bb0ff;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Space Grotesk', 'Helvetica Neue', sans-serif;
+      background: radial-gradient(circle at 20% 20%, rgba(92, 241, 193, 0.08), transparent 35%),
+                  radial-gradient(circle at 80% 0%, rgba(123, 176, 255, 0.1), transparent 45%),
+                  var(--bg);
+      color: #e8ebff;
+    }
+    header.hero {
+      padding: 40px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(92, 241, 193, 0.12);
+      color: #c8ffe9;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      width: fit-content;
+    }
+    h1 {
+      margin: 0;
+      font-size: 32px;
+      letter-spacing: -0.02em;
+    }
+    p.lead {
+      margin: 4px 0 0;
+      color: var(--muted);
+      max-width: 720px;
+      line-height: 1.5;
+    }
+    main {
+      padding: 0 24px 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card, table {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+    .card {
+      padding: 18px;
+    }
+    .metric {
+      font-size: 32px;
+      font-weight: 700;
+      margin: 6px 0;
+    }
+    .muted { color: var(--muted); }
+    section h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+    #gaps, #recs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .gap-card, .rec-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 160px;
+    }
+    .gap-header, .rec-card header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .badge {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      text-transform: capitalize;
+      border: 1px solid var(--border);
+      background: rgba(124, 187, 255, 0.15);
+    }
+    .badge.missing, .badge.under_covered { background: rgba(92, 241, 193, 0.18); }
+    .badge.over_covered { background: rgba(255, 186, 122, 0.2); }
+    .action { margin: 0; font-weight: 600; }
+    .reason { margin: 0; color: var(--muted); font-size: 14px; }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: #e8ebff;
+      font-size: 14px;
+    }
+    th { color: var(--muted); font-weight: 600; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .loader { color: var(--muted); padding: 12px; }
+    .error { color: #ff9f9f; padding: 12px; }
+    .inline-list { padding-left: 18px; margin: 6px 0; }
+    .inline-list li { color: #e8ebff; margin-bottom: 4px; }
+    .inline-list .muted { list-style: none; padding-left: 0; }
+    .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .label { margin: 0; }
+    @media (max-width: 720px) {
+      .lists { grid-template-columns: 1fr; }
+      header.hero { padding: 28px 18px; }
+      main { padding: 0 18px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="pill">Phase 5 · Curriculum Gap Analysis</div>
+    <h1>Skills Demand Forecasting Dashboard</h1>
+    <p class="lead">Track forecasted demand, surface curriculum gaps, and prioritize updates with clear timing windows and learning-path guidance.</p>
+  </header>
+
+  <main>
+    <section class="grid">
+      <div class="card">
+        <p class="muted">High-demand skills (≥10 demand)</p>
+        <div class="metric" id="metric-high-demand">—</div>
+      </div>
+      <div class="card">
+        <p class="muted">Open curriculum gaps</p>
+        <div class="metric" id="metric-gaps">—</div>
+      </div>
+      <div class="card">
+        <p class="muted">Recommended updates</p>
+        <div class="metric" id="metric-recs">—</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Curriculum Gaps</h2>
+      <div id="gaps"></div>
+    </section>
+
+    <section>
+      <h2>Curriculum Recommendations</h2>
+      <div id="recs"></div>
+    </section>
+
+    <section>
+      <h2>Forecasts</h2>
+      <table id="forecasts">
+        <thead>
+          <tr>
+            <th>Skill</th>
+            <th>Category</th>
+            <th>Horizon</th>
+            <th>Predicted Demand</th>
+            <th>Current Demand</th>
+            <th>Adoption Velocity</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="./frontend.js"></script>
+</body>
+</html>

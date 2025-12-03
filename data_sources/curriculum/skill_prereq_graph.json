@@ -1,0 +1,122 @@
+[
+  {
+    "prereq_skill_id": 2,
+    "prereq_skill_name": "Python",
+    "target_skill_id": 23,
+    "target_skill_name": "Machine Learning"
+  },
+  {
+    "prereq_skill_id": 3,
+    "prereq_skill_name": "SQL",
+    "target_skill_id": 23,
+    "target_skill_name": "Machine Learning"
+  },
+  {
+    "prereq_skill_id": 2,
+    "prereq_skill_name": "Python",
+    "target_skill_id": 25,
+    "target_skill_name": "Deep Learning"
+  },
+  {
+    "prereq_skill_id": 23,
+    "prereq_skill_name": "Machine Learning",
+    "target_skill_id": 25,
+    "target_skill_name": "Deep Learning"
+  },
+  {
+    "prereq_skill_id": 2,
+    "prereq_skill_name": "Python",
+    "target_skill_id": 4,
+    "target_skill_name": "LLM"
+  },
+  {
+    "prereq_skill_id": 23,
+    "prereq_skill_name": "Machine Learning",
+    "target_skill_id": 4,
+    "target_skill_name": "LLM"
+  },
+  {
+    "prereq_skill_id": 2,
+    "prereq_skill_name": "Python",
+    "target_skill_id": 43,
+    "target_skill_name": "rag"
+  },
+  {
+    "prereq_skill_id": 4,
+    "prereq_skill_name": "LLM",
+    "target_skill_id": 43,
+    "target_skill_name": "rag"
+  },
+  {
+    "prereq_skill_id": 2,
+    "prereq_skill_name": "Python",
+    "target_skill_id": 28,
+    "target_skill_name": "Data Engineering"
+  },
+  {
+    "prereq_skill_id": 3,
+    "prereq_skill_name": "SQL",
+    "target_skill_id": 28,
+    "target_skill_name": "Data Engineering"
+  },
+  {
+    "prereq_skill_id": 2,
+    "prereq_skill_name": "Python",
+    "target_skill_id": 21,
+    "target_skill_name": "Pandas"
+  },
+  {
+    "prereq_skill_id": 3,
+    "prereq_skill_name": "SQL",
+    "target_skill_id": 19,
+    "target_skill_name": "Hadoop"
+  },
+  {
+    "prereq_skill_id": 6,
+    "prereq_skill_name": "Docker",
+    "target_skill_id": 9,
+    "target_skill_name": "Kubernetes"
+  },
+  {
+    "prereq_skill_id": 29,
+    "prereq_skill_name": "JavaScript",
+    "target_skill_id": 11,
+    "target_skill_name": "React"
+  },
+  {
+    "prereq_skill_id": 7,
+    "prereq_skill_name": "Java",
+    "target_skill_id": 48,
+    "target_skill_name": "spring"
+  },
+  {
+    "prereq_skill_id": 2,
+    "prereq_skill_name": "Python",
+    "target_skill_id": 46,
+    "target_skill_name": "quant"
+  },
+  {
+    "prereq_skill_id": 2,
+    "prereq_skill_name": "Python",
+    "target_skill_id": 17,
+    "target_skill_name": "FinTech"
+  },
+  {
+    "prereq_skill_id": 3,
+    "prereq_skill_name": "SQL",
+    "target_skill_id": 17,
+    "target_skill_name": "FinTech"
+  },
+  {
+    "prereq_skill_id": 28,
+    "prereq_skill_name": "Data Engineering",
+    "target_skill_id": 41,
+    "target_skill_name": "healthcare"
+  },
+  {
+    "prereq_skill_id": 45,
+    "prereq_skill_name": "compliance",
+    "target_skill_id": 42,
+    "target_skill_name": "legal"
+  }
+]
