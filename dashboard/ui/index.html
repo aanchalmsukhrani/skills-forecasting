@@ -74,6 +74,40 @@
     .card {
       padding: 18px;
     }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .controls label {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .controls select, .controls input {
+      background: rgba(255,255,255,0.04);
+      color: #e8ebff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      min-width: 140px;
+    }
+    .controls button, .controls a.btn {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border: none;
+      color: #0c1021;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .controls button:hover, .controls a.btn:hover { opacity: 0.92; }
     .metric {
       font-size: 32px;
       font-weight: 700;
@@ -89,7 +123,17 @@
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 12px;
     }
-    .gap-card, .rec-card {
+    #badges {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    #adaptation {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .gap-card, .rec-card, .adapt-card, .badge-card {
       background: rgba(255, 255, 255, 0.02);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -105,6 +149,26 @@
       justify-content: space-between;
       gap: 12px;
     }
+    .badge-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .badge.rising { background: rgba(92, 241, 193, 0.18); }
+    .badge.stable { background: rgba(255, 255, 255, 0.08); }
+    .badge.declining { background: rgba(255, 186, 122, 0.2); }
+    .insights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .insight-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
     .badge {
       padding: 6px 10px;
       border-radius: 999px;
@@ -117,6 +181,8 @@
     .badge.over_covered { background: rgba(255, 186, 122, 0.2); }
     .action { margin: 0; font-weight: 600; }
     .reason { margin: 0; color: var(--muted); font-size: 14px; }
+    a { color: #9fd6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
     .meta {
       display: flex;
       flex-wrap: wrap;
@@ -154,9 +220,9 @@
 </head>
 <body>
   <header class="hero">
-    <div class="pill">Phase 5 · Curriculum Gap Analysis</div>
-    <h1>Skills Demand Forecasting Dashboard</h1>
-    <p class="lead">Track forecasted demand, surface curriculum gaps, and prioritize updates with clear timing windows and learning-path guidance.</p>
+    <div class="pill">Skills Forecasting & Curriculum Adaptation</div>
+    <h1>AI-Powered Skills Strategy Console</h1>
+    <p class="lead">Forecast demand, surface curriculum gaps, and orchestrate adaptive learning rollouts with timing windows, learning paths, and A/B-ready content plans.</p>
   </header>
 
   <main>
@@ -186,6 +252,70 @@
     </section>
 
     <section>
+      <h2>Enterprise Reporting</h2>
+      <p class="muted">Top rising skills with risk and export options. Filters apply server-side.</p>
+      <div class="controls">
+        <label>Horizon
+          <select id="filter-horizon">
+            <option value="">All</option>
+            <option value="6">6m</option>
+            <option value="9">9m</option>
+            <option value="12">12m</option>
+          </select>
+        </label>
+        <label>Category
+          <input id="filter-category" placeholder="e.g. data, AI" />
+        </label>
+        <button id="btn-apply-filters">Apply Filters</button>
+        <a id="btn-export-csv" class="btn" href="#" target="_blank" rel="noreferrer">Export CSV</a>
+      </div>
+      <table id="top-skills">
+        <thead>
+          <tr>
+            <th>Skill</th>
+            <th>Category</th>
+            <th>Horizon</th>
+            <th>Predicted</th>
+            <th>Current</th>
+            <th>Risk</th>
+            <th>Trend</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Certification Badges</h2>
+      <div id="badges"></div>
+    </section>
+
+    <section>
+      <h2>Competitive Report</h2>
+      <div id="cert-report"></div>
+    </section>
+
+    <section>
+      <h2>Validation & Feedback Loop</h2>
+      <div class="controls">
+        <button id="btn-feedback">Send Feedback</button>
+      </div>
+      <div id="validation"></div>
+    </section>
+
+    <section>
+      <h2>Automated Insights</h2>
+      <p class="muted">Weekly highlights for distribution.</p>
+      <div id="insights" class="insights"></div>
+    </section>
+
+    <section>
+      <h2>Adaptation Plan</h2>
+      <p class="muted">Rollout timing, content briefs, learning paths, and A/B plan per prioritized skill.</p>
+      <div id="adaptation"></div>
+    </section>
+
+    <section>
       <h2>Forecasts</h2>
       <table id="forecasts">
         <thead>
@@ -203,6 +333,6 @@
     </section>
   </main>
 
-  <script src="./frontend.js"></script>
+  <script src="./frontend.js?v=2"></script>
 </body>
 </html>

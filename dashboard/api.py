@@ -9,6 +9,11 @@ from database.models import Skill, SkillSignal, SkillForecast
 from curriculum.gap_analysis import gaps_as_dicts
 from curriculum.skill_path_graph import compute_learning_path
 from curriculum.recommendations import generate_recommendations
+from curriculum.adaptation_engine import generate_adaptation_plan
+from curriculum.certification import certification_badges, competitive_report
+from dashboard.reports import top_rising_skills, top_rising_skills_csv, scheduled_insights
+from dashboard.validation import backtest_metrics, retrain_plan, record_feedback
+from fastapi import Response, Body
 
 app = FastAPI(title="Skills Demand Forecasting API")
 
@@ -157,6 +162,83 @@ def forecasts(limit: int = 50):
 def curriculum_recommendations(limit: int = 20):
     recs = generate_recommendations(top_n=limit)
     return recs
+
+
+@app.get("/curriculum/adaptation")
+def curriculum_adaptation(limit: int = 10):
+    """
+    Intelligent curriculum adaptation plan with rollout schedules and versioning.
+    """
+    return generate_adaptation_plan(limit=limit)
+
+
+@app.get("/certification/badges")
+def cert_badges(limit: int = 20):
+    """
+    Future-proof skills certification badges with trajectory metadata.
+    """
+    return certification_badges(limit=limit)
+
+
+@app.get("/certification/competitive_report")
+def cert_competitive_report(limit: int = 10):
+    """
+    Competitive differentiation snapshot for enterprise clients.
+    """
+    return competitive_report(limit=limit)
+
+
+@app.get("/reports/top_rising")
+def reports_top_rising(limit: int = 20, horizon: int | None = None, category: str | None = None):
+    """
+    Internal dashboard feed: top rising skills with risk scores.
+    """
+    return top_rising_skills(limit=limit, horizon=horizon, category=category)
+
+
+@app.get("/reports/top_rising.csv")
+def reports_top_rising_csv(limit: int = 20, horizon: int | None = None, category: str | None = None):
+    """
+    CSV export of top rising skills.
+    """
+    buffer = top_rising_skills_csv(limit=limit, horizon=horizon, category=category)
+    return Response(
+        content=buffer.getvalue(),
+        media_type="text/csv",
+        headers={"Content-Disposition": "attachment; filename=top_rising_skills.csv"},
+    )
+
+
+@app.get("/reports/insights")
+def reports_insights(period: str = "weekly", limit: int = 5):
+    """
+    Automated insight payload (weekly/monthly).
+    """
+    return scheduled_insights(period=period, limit=limit)
+
+
+@app.get("/validation/backtest")
+def validation_backtest(limit: int = 50, horizon: int | None = None):
+    """
+    Back-test forecasts vs latest observed demand (MAE/MAPE/bias, top items).
+    """
+    return backtest_metrics(limit=limit, horizon=horizon)
+
+
+@app.get("/validation/retrain_plan")
+def validation_retrain_plan(period_days: int = 7):
+    """
+    Suggested retrain cadence.
+    """
+    return retrain_plan(period_days=period_days)
+
+
+@app.post("/feedback")
+def submit_feedback(source: str = Body("", embed=True), comment: str = Body(..., embed=True)):
+    """
+    Collect feedback from curriculum/enterprise teams.
+    """
+    return record_feedback(source=source or "unknown", comment=comment)
 
 
 @app.get("/curriculum/gaps")
