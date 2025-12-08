@@ -46,6 +46,17 @@ This document captures the system architecture, monitoring, models, curriculum a
   - Data dictionary (Skill, SkillSignal, SkillForecast, SkillCurriculumLink, CurriculumItem).
   - Evidence of back-test metrics and validation outputs (sample JSON from `/validation/backtest`).
 
+## Automation Runbook (End-to-End)
+- **Prereqs**: Python 3.11+, `pip install -r requirements.txt`, `.env` populated (DB URL, GitHub, Adzuna, NewsAPI, optional Reddit/StackExchange/OpenAI).
+- **Initialize DB**: `python database/setup_db.py` (creates tables).
+- **Daily ingest (cron/CI)**: run agents in parallel/series: \
+  `python agents/job_agent.py` (Adzuna) • `python agents/news_agent.py` (NewsAPI) • `python agents/forum_agent.py` (Reddit) • `python agents/github_agent.py` (GitHub repos) • `python agents/stackoverflow_agent.py` (Stack Overflow).
+- **Transform + enrich**: `python processing/skill_extraction.py` (turns RawSignal → Skill + SkillSignal) then optional taxonomy mapping or cleaning steps in `processing/`.
+- **Model refresh**: `python forecasting/run_forecast.py` (rebuilds forecasts for 6/9/12m horizons; clears old forecasts by default).
+- **Serve API/UI**: `uvicorn dashboard.api:app --reload --port 8000` (endpoints under `/health`, `/reports/*`, `/validation/*`, `/curriculum/*`).
+- **Scheduling options**: (a) cron job with shell script chaining the commands above; (b) GitHub Actions runner or other CI hitting the same commands on a self-hosted box; (c) systemd timer if running on a VM.
+- **Monitoring hooks**: after each run hit `/validation/backtest` and `/validation/retrain_plan`; alert on MAE/MAPE thresholds; push `/reports/insights` payload to email/Slack if desired.
+
 ## Next Steps (non-code)
 - Produce one-page architecture and data-flow diagrams.
 - Generate example reports/CSVs and include in a “specimen” folder if desired.
